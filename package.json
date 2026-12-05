@@ -1,7 +1,7 @@
 {
-  "name": "@micro-os-plus/micro-os-plus-iii-xxx",
+  "name": "@micro-os-plus/device-stm32h745zit6-cubemx",
   "version": "0.1.0",
-  "description": "A source code library with XXX",
+  "description": "A source code library with CubeMX code for STM32H745ZIT6",
   "keywords": [
     "xpack",
     "micro-os-plus",
@@ -15,11 +15,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/micro-os-plus/micro-os-plus-iii-xxx-xpack.git"
+    "url": "git+https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git"
   },
-  "homepage": "https://micro-os-plus.github.io/micro-os-plus-iii-xxx-xpack/",
+  "homepage": "https://micro-os-plus.github.io/device-stm32h745zit6-cubemx-xpack/",
   "bugs": {
-    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-xxx-xpack/issues"
+    "url": "https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/issues"
   },
   "$dependenciesUrls": {
     "del-cli": "https://www.npmjs.com/package/del-cli",
@@ -31,7 +31,6 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@xpack/npm-packages-helper": "github:xpack/npm-packages-helper",
     "del-cli": "^8.0.1",
     "glob": "^14.0.4",
     "json": "^11.0.0",
