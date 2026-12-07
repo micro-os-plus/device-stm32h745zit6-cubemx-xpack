@@ -1,7 +1,13 @@
 {
   "descriptiveName": "µOS++ CubeMX code for STM32H745ZIT6",
-  "permalinkName": "device-stm32h745zit6-cubemx",
+  "permalinkName": "device-stm32h745zit6-cubemx-xpack",
   "preferredName": "µOS++ CubeMX code for STM32H745ZIT6",
+  "cmakeFormatIgnore": [
+    "**/stm32cubemx/**"
+  ],
+  "clangFormatPatterns": [],
+  "jsoncFormatPatterns": [],
+  "xcdlExportPatterns": [],
   "githubActionsNodeVersions": [
     "24"
   ],

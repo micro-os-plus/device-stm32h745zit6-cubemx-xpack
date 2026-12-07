@@ -61,10 +61,10 @@
     "actions": {
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "clang-format": "node maintenance/scripts/clang-format.mjs",
-      "cmake-format": "node maintenance/scripts/cmake-format.mjs",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson \"xcdl-package.json*\"",
+      "clang-format": "node maintenance/scripts/clang-format.mjs --skip",
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --skip",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson --skip",
       "prettier": "prettier maintenance/scripts tests/scripts --write --config maintenance/config/.prettierrc.json --ignore-path maintenance/config/.prettierignore"
     }
   },
