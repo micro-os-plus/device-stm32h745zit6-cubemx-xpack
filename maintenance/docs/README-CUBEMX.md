@@ -132,7 +132,9 @@ The adaptations specific to the µOS++ startup and semihosting packages (for
 example wrapping `main()`, `__libc_init_array()`, and the system calls
 defined in the STM32CubeMX `syscalls.c`) are not part of this package; they
 belong to the applications. For an example, see the
-`nucleo-f411re-cubemx-startup` platform of the µTest++ tests.
+`nucleo-h745zi-cm7-cubemx-startup` and `nucleo-h745zi-cm4-cubemx-startup`
+platforms, in the `tests/platforms/` folder of the
+[µTest++](https://github.com/micro-os-plus/micro-test-plus-xpack) project.
 
 ## SVD
 
