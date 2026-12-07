@@ -53,7 +53,7 @@ No need to add a tag here, it'll be added when the release is created.
 
 ### Increase the version
 
-Update the`package.json` file; add an extra field in the
+Update the `package.json` file; add an extra field in the
 pre-release field, and initially also add `.pre`,
 for example `1.0.0-pre`.
 
@@ -65,7 +65,7 @@ Check GitHub issues and pull requests:
 
 and fix them; assign them to a milestone (like `1.0.0`).
 
-### Update the `README*.md`` files
+### Update the `README*.md` files
 
 Update the following files to reflect the changes
 related to the new version:

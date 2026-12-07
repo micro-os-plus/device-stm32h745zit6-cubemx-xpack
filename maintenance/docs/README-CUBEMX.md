@@ -25,9 +25,10 @@ customisations are required.
 Fortunately, STM32CubeMX uses `USER CODE` sections, which are not
 overwritten when regenerating code.
 
-#### `CM4/Core/Src/main.c` and `CM7/Core/Src/main.c`
+### `CM4/Core/Src/main.c` and `CM7/Core/Src/main.c`
 
-Each of the two cores has its own `main.c` (`CM4/Core/Src/main.c`, `CM7/Core/Src/main.c`), and both are customised in the same way.
+Each of the two cores has its own `main.c` (`CM4/Core/Src/main.c` and
+`CM7/Core/Src/main.c`), and both are customised in the same way.
 
 There are two customisations done to main:
 
@@ -83,10 +84,13 @@ are still in place.
 
 ## Interrupt and exception handlers
 
-STM32CubeMX generates the interrupt and exception handlers in `CM4/Core/Src/stm32h7xx_it.c`, `CM7/Core/Src/stm32h7xx_it.c`.
+STM32CubeMX generates the interrupt and exception handlers in
+`CM4/Core/Src/stm32h7xx_it.c` and `CM7/Core/Src/stm32h7xx_it.c`.
 
 These files are **not** part of the libraries defined by `CMakeLists.txt`
-(`stm32*_it.c` is excluded from `micro-os-plus::stm32cubemx-cm7-application` and `micro-os-plus::stm32cubemx-cm4-application`),
+(`stm32*_it.c` is excluded from
+`micro-os-plus::stm32cubemx-cm7-application` and
+`micro-os-plus::stm32cubemx-cm4-application`),
 to allow the applications to provide their own handlers. Therefore the
 application must define all the handlers generated in these files, otherwise
 they resolve to the weak definitions of the startup code (usually
@@ -103,14 +107,15 @@ At the time of writing, STM32CubeMX generates the following handlers:
 - `DebugMon_Handler()`
 - `PendSV_Handler()`
 - `SysTick_Handler()`
-- `EXTI15_10_IRQHandler (CM7 only)`
+- `EXTI15_10_IRQHandler()` (CM7 only)
 
 Among them, `SysTick_Handler()` is required by the HAL, since it calls
 `HAL_IncTick()`, which advances the HAL time base.
 
 Whenever the STM32CubeMX configuration is changed, for example by enabling a
 peripheral that uses interrupts or DMA, or by changing the time base source,
-and the code is regenerated, check the new handlers in `CM4/Core/Src/stm32h7xx_it.c`, `CM7/Core/Src/stm32h7xx_it.c`, and update
+and the code is regenerated, check the new handlers in
+`CM4/Core/Src/stm32h7xx_it.c` and `CM7/Core/Src/stm32h7xx_it.c`, and update
 the definitions in the application.
 
 ## CMake

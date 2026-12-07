@@ -4,7 +4,7 @@
 
 # A source code library with CubeMX code for STM32H745ZIT6 (an xpm/npm package)
 
-This project provides the source code for the STM32H745T6 devices,
+This project provides the source code for the STM32H745ZIT6 devices,
 generated with CubeMX.
 
 The open-source project is hosted on GitHub as
@@ -142,13 +142,13 @@ For other build systems, consider the following details:
 
 To integrate the **device-stm32h745zit6-cubemx** source library
 into a CMake application,
-add project folder to the build:
+add the project folder to the build:
 
 ```cmake
 add_subdirectory("xpacks/@micro-os-plus/device-stm32h745zit6-cubemx")
 ```
 
-The result are several libraries that can be added as an application
+The result is several libraries that can be added as an application
 dependency.
 
 The STM32H745 is a dual-core device, with a separate CubeMX project for each
@@ -171,7 +171,7 @@ target_link_libraries(your-target PRIVATE
 )
 ```
 
-##### CubeMX appplication
+##### CubeMX application
 
 ```cmake
 target_link_libraries(your-target PRIVATE
