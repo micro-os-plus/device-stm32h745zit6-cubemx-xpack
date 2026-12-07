@@ -14,7 +14,7 @@ terminal (on Windows use the _Git Bash_ console):
 
 ```sh
 rm -rf ~/Work/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git && \
-mkdir -p ~/Work/xpack-3rd-party && \
+mkdir -p ~/Work/micro-os-plus && \
 git clone \
   https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git \
   ~/Work/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git
@@ -24,7 +24,7 @@ For development purposes, clone the `xpack-development` branch:
 
 ```sh
 rm -rf ~/Work/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git && \
-mkdir -p ~/Work/xpack-3rd-party && \
+mkdir -p ~/Work/micro-os-plus && \
 git clone \
   --branch xpack-development \
   https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git \
