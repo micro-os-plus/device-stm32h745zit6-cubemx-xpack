@@ -1,6 +1,6 @@
-[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/device-stm32h745zit6-cubemx)](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx/blob/xpack/package.json)
-[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/device-stm32h745zit6-cubemx)](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx/tags/)
-[![license](https://img.shields.io/github/license/micro-os-plus/device-stm32h745zit6-cubemx)](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx/blob/xpack/LICENSE)
+[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/device-stm32h745zit6-cubemx-xpack)](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/blob/xpack/package.json)
+[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/device-stm32h745zit6-cubemx-xpack)](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/tags/)
+[![license](https://img.shields.io/github/license/micro-os-plus/device-stm32h745zit6-cubemx-xpack)](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/blob/xpack/LICENSE)
 
 # A source code library with CubeMX code for STM32H745ZIT6 (an xpm/npm package)
 
@@ -8,7 +8,7 @@ This project provides the source code for the STM32H745ZIT6 devices,
 generated with CubeMX.
 
 The open-source project is hosted on GitHub as
-[micro-os-plus/device-stm32h745zit6-cubemx](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx).
+[micro-os-plus/device-stm32h745zit6-cubemx-xpack](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack).
 
 ## Maintainer info
 
@@ -61,7 +61,7 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/device-stm32h745zit6-cubemx#v0.1.0 --save-dev --copy
+xpm install github:micro-os-plus/device-stm32h745zit6-cubemx-xpack#v0.1.0 --save-dev --copy
 
 ls -l xpacks/@micro-os-plus/device-stm32h745zit6-cubemx
 ```
@@ -91,7 +91,7 @@ cd my-project
 git init # Unless already a Git project
 mkdir -p xpacks
 
-git submodule add https://github.com/micro-os-plus/device-stm32h745zit6-cubemx.git \
+git submodule add https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git \
   xpacks/@micro-os-plus/device-stm32h745zit6-cubemx
 ```
 
