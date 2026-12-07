@@ -63,8 +63,7 @@
       "xpm-link": "xpm link",
       "clang-format": "node maintenance/scripts/clang-format.mjs --skip",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --skip",
-      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip-meson --skip"
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --skip"
     }
   },
   "engines": {

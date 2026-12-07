@@ -7,7 +7,6 @@
   ],
   "clangFormatPatterns": [],
   "jsoncFormatPatterns": [],
-  "xcdlExportPatterns": [],
   "githubActionsNodeVersions": [
     "24"
   ],
@@ -21,6 +20,5 @@
   "githubActionsXpmVersions": [
     "0.23.2"
   ],
-  "skipCiTests": true,
-  "skipMeson": true
+  "skipCiTests": true
 }
