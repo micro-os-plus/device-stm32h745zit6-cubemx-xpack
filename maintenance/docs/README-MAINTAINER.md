@@ -36,6 +36,13 @@ git clone \
 A recent [xpm](https://xpack.github.io/xpm/), which is a portable
 [Node.js](https://nodejs.org/) command line application.
 
+## Generated files
+
+Some of the files of this project are generated from the templates of
+`npm-packages-helper`; do not edit them. How to link the helper and
+regenerate them is described in
+[`README-TOP-COMMONS.md`](README-TOP-COMMONS.md).
+
 ## How to make new releases
 
 ### Release schedule
