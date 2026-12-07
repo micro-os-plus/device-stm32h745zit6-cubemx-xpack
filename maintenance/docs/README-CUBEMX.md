@@ -41,8 +41,9 @@ There are two customisations done to main:
 
 // Renamed to cubemx_main() to avoid clashing with the µOS++ specific
 // main(); called explicitly from
-// micro_os_plus_startup_initialise_hardware_hook() (src/hooks.cpp),
-// which expects it to return, not loop forever.
+// micro_os_plus_startup_initialise_hardware_hook(), defined in the
+// application (for example in src/hooks.cpp), which expects it to
+// return, not loop forever.
 //
 // Warning: the final `while (1)` loop below must stay commented out
 // (with the `return 0;` in its place), otherwise this function never
