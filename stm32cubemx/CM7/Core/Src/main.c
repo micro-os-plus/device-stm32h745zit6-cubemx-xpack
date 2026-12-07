@@ -68,7 +68,6 @@ static void MPU_Config(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
-
 /* USER CODE BEGIN 0 */
 // Renamed to cubemx_main() to avoid clashing with the µOS++ specific
 // main(); called explicitly from
@@ -181,6 +180,7 @@ Error_Handler();
 
     /* USER CODE BEGIN 3 */
   // }
+  return 0;
   /* USER CODE END 3 */
 }
 
