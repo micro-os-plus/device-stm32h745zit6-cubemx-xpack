@@ -90,7 +90,7 @@ related to the new version:
 - commit all changes
 - `npm pack` and check the content of the archive, which should list
   only `package.json`, `README.md`, `LICENSE`, `CHANGELOG.md`,
-  the `doxygen-awesome-*.js` and `doxygen-custom/*` files;
+  `CMakeLists.txt`, and the `stm32cubemx/` and `svd/` folders;
   possibly adjust `.npmignore`
 - `npm version 1.0.0`
 - the `postversion` npm script should push to origin and update tags
