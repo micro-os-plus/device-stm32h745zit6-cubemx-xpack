@@ -61,7 +61,7 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/device-stm32h745zit6-cubemx-xpack#v1.0.0 --save-dev --copy
+xpm install github:micro-os-plus/device-stm32h745zit6-cubemx-xpack#v2.0.0 --save-dev --copy
 
 ls -l xpacks/@micro-os-plus/device-stm32h745zit6-cubemx
 ```

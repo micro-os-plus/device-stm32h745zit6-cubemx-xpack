@@ -6,8 +6,22 @@ Please check
 [GitHub](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-08
+
+- 9d2cb78 package.json: remove git-pull-helper
+- 2916363 fix the documentation errors
+- f4773cc disable the dual-core boot synchronisation
+
 ## 2026-12-07
 
+- 0124988 README.md: update the status and the build info
+- 04940a5 add the project rules, remove the xcdl files
+- 73ebe48 xcdl-export.mjs: re-generate top commons
+- f2a40b8 package.json: re-generate top commons
+- 6d8f194 document the generated files
+- 592dbcf package.json: remove the prettier action
+- 0137348 re-generate top commons
+- e4f972e add CHANGELOG.md
 - 37346ba README-MAINTAINER.md: create the clone folder
 - 856c7fd CMakeLists.txt: explain the stm32*_it.c exclusion
 - bc4fc33 say the hook is defined in the application
