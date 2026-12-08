@@ -30,7 +30,7 @@ overwritten when regenerating code.
 Each of the two cores has its own `main.c` (`CM4/Core/Src/main.c` and
 `CM7/Core/Src/main.c`), and both are customised in the same way.
 
-There are two customisations done to main:
+There are three customisations done to main:
 
 - rename `main()` as `cubemx_main()`, to avoid clashing with the
   µOS++ specific `main()`
@@ -74,14 +74,69 @@ The `return 0;` is required, since `cubemx_main()` returns an `int`;
 without it the compiler reports _control reaches end of non-void function_,
 and the build fails when the warnings are treated as errors.
 
+- comment out the definition of `DUAL_CORE_BOOT_SYNC_SEQUENCE`, in both
+  `CM4/Core/Src/main.c` and `CM7/Core/Src/main.c`, so that the two cores run
+  independently of each other (in the `USER CODE BEGIN PD` section):
+
+```c
+/* To comment when developping/debugging on a single core                     */
+/* Commented out for the tests: the two cores run independently, so the CM7   */
+/* core must not wait for the CM4 core to enter the STOP mode.                */
+// #define DUAL_CORE_BOOT_SYNC_SEQUENCE
+```
+
+When the definition is present, the Cortex-M4 core goes into the STOP mode at
+the beginning of its `main()`, until the Cortex-M7 core configures the clocks
+and releases it through a hardware semaphore (HSEM), and the Cortex-M7 core
+reports an error (and loops forever in `Error_Handler()`) if the Cortex-M4
+core does not enter the STOP mode in time. Since the applications that run
+only one of the cores, or that keep the Cortex-M7 core halted, like the
+µTest++ tests, cannot work with it, the package leaves it undefined.
+
 The µOS++ hardware initialisation hook
 (`micro_os_plus_startup_initialise_hardware_hook()`, defined by the
 application) simply calls `cubemx_main()`; the initialisation calls
-(`HAL_Init()`, `SystemClock_Config()`, `MX_GPIO_Init()`, etc.) stay in
-`main.c`, unchanged.
+(`HAL_Init()`, `MX_GPIO_Init()`, etc., and, in the CM7 `main.c` only,
+`SystemClock_Config()`) stay in `main.c`, unchanged.
 
 After regenerating the code with STM32CubeMX, check that the customisations
 are still in place.
+
+## Clock of the Cortex-M4 core
+
+The supply, the voltage scaling, the oscillators, the PLLs, and the bus
+dividers are shared by both cores. In the generated code only the Cortex-M7
+core configures them (`SystemClock_Config()` in `CM7/Core/Src/main.c`); the
+`.ioc` file has a single clock tree, and reports the frequency of the
+Cortex-M4 core (`RCC.CPU2Freq_Value`, 200 MHz, the AHB clock) as a result,
+not as a setting. The generated code of the Cortex-M4 core has no clock
+configuration.
+
+If the Cortex-M7 core runs the generated code, with the boot synchronisation
+enabled, it configures the clocks and releases the Cortex-M4 core, which then
+needs nothing else. When the Cortex-M4 core runs without the Cortex-M7 core,
+the application must provide a **hand-written clock configuration**; without
+it the Cortex-M4 core stays at the reset clock, the 64 MHz HSI. The
+application must:
+
+- configure the supply, select the voltage scale 1 (required for the
+  400 MHz PLL output), and wait for the regulator to settle;
+- start HSE in bypass mode (8 MHz, from the ST-LINK), configure PLL1 as in
+  the `.ioc` file (`DIVM1` 4, `DIVN1` 400, `DIVP1` 2, giving 400 MHz), set
+  the flash latency, and set the dividers (AHB 200 MHz, APB 100 MHz);
+- switch SYSCLK to PLL1;
+- store the resulting frequency in `SystemCoreClock`, before calling
+  `cubemx_main()`, since `HAL_Init()` uses it to configure the SysTick timer.
+
+The configuration must be skipped when the Cortex-M7 core has already switched
+SYSCLK to PLL1, and the two cores must never reconfigure the clocks at the same
+time.
+
+For an example, see `device::system_clock` (in the `system-clock.cpp` file
+of the `device-stm32h745zi/src` folder) and the `src/hooks.cpp` file of the
+`nucleo-h745zi-cm4-cubemx` and `nucleo-h745zi-cm4-cubemx-startup` platforms,
+in the `tests/platforms/` folder of the
+[µTest++](https://github.com/micro-os-plus/micro-test-plus-xpack) project.
 
 ## Interrupt and exception handlers
 

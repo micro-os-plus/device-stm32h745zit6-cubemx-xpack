@@ -131,6 +131,32 @@ and by the `nucleo-h745zi` platform of the
 [µOS++ RTOS](https://github.com/micro-os-plus/micro-os-plus-iii-rtos-xpack)
 tests (in their `tests/platforms/` folders).
 
+### Clock configuration
+
+The supply, the voltage scaling, the oscillators, the PLL, and the bus
+dividers are shared by both cores. For a dual-core device, CubeMX generates
+their configuration only for the Cortex-M7 core, in `SystemClock_Config()`
+(`stm32cubemx/CM7/Core/Src/main.c`). The CubeMX code of the Cortex-M4 core has
+no clock configuration; when `DUAL_CORE_BOOT_SYNC_SEQUENCE` is defined, its
+`main()` only waits, in the STOP mode, for the Cortex-M7 core to configure
+the clocks and to release it through a hardware semaphore (HSEM).
+
+An application that runs the Cortex-M4 core without the Cortex-M7 core, like
+the µTest++ tests, which keep the Cortex-M7 core halted, must therefore
+provide a **hand-written clock configuration** for the Cortex-M4 core;
+CubeMX cannot generate it. Otherwise the Cortex-M4 core stays at the reset
+clock, the 64 MHz HSI. The Cortex-M4 core runs at the AHB clock, at most
+200 MHz, which is half of the 400 MHz SYSCLK of the Cortex-M7 core.
+
+The `nucleo-h745zi-cm4*` platforms of the
+[µTest++](https://github.com/micro-os-plus/micro-test-plus-xpack) tests do
+this in `device::system_clock` (`device-stm32h745zi/src/system-clock.cpp`),
+which configures the same clock tree as the Cortex-M7 core (HSE in bypass
+mode, PLL1 at 400 MHz, and the AHB clock at 200 MHz), unless the Cortex-M7
+core has already switched SYSCLK to PLL1. In this package, the
+`DUAL_CORE_BOOT_SYNC_SEQUENCE` definition is commented out in the `main.c`
+files of both cores, so that each core runs independently of the other.
+
 ### Build & integration info
 
 The code is written in C and assembly, and is expected to be used in C
