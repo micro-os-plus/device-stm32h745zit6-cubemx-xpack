@@ -52,10 +52,10 @@ and no `xcdl-package.jsonc`.
   `nucleo-h745zi-cm7-cubemx`, `nucleo-h745zi-cm7-cubemx-startup`,
   `nucleo-h745zi-cm4-cubemx`, and `nucleo-h745zi-cm4-cubemx-startup`
   platforms of the µTest++ tests (`micro-test-plus-xpack`,
-  `tests/platforms/`), and the `nucleo-h745zi` platform of the µOS++
-  RTOS tests (`micro-os-plus-iii-rtos-xpack`, `tests/platforms/`). A
-  change is checked by building one of these configurations with the
-  package linked (`xpm link` in this folder, then
+  `tests/platforms/`); the `nucleo-h745zi` platform of the µOS++
+  RTOS tests (`micro-os-plus-iii-rtos-xpack`) still has its own copy of
+  the code. A change is checked by building one of these configurations
+  with the package linked (`xpm link` in this folder, then
   `xpm run link-dependencies` in the tests).
 - **Public contract**: the interface used by the applications is made of
   the CMake target names (`micro-os-plus::stm32cubemx-cm7-cmsis`,

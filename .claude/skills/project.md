@@ -22,10 +22,10 @@ skill only; it takes precedence over this file.
 
 The project has no tests of its own. It is exercised by the
 `nucleo-h745zi-cm7-cubemx`, `nucleo-h745zi-cm7-cubemx-startup`,
-`nucleo-h745zi-cm4-cubemx`, and `nucleo-h745zi-cm4-cubemx-startup`
-platforms of the µTest++ tests (`micro-test-plus-xpack`,
-`tests/platforms/`), and by the `nucleo-h745zi` platform of the µOS++
-RTOS tests (`micro-os-plus-iii-rtos-xpack`, `tests/platforms/`).
+`nucleo-h745zi-cm4-cubemx`, and `nucleo-h745zi-cm4-cubemx-startup` platforms
+of the µTest++ tests (`micro-test-plus-xpack`, `tests/platforms/`). The
+`nucleo-h745zi` platform of the µOS++ RTOS tests
+(`micro-os-plus-iii-rtos-xpack`) still has its own copy of the code.
 
 ## Probes
 
