@@ -1,6 +1,6 @@
 {
   "name": "@micro-os-plus/device-stm32h745zit6-cubemx",
-  "version": "2.0.0-pre",
+  "version": "2.0.0",
   "description": "A source code library with CubeMX code for STM32H745ZIT6",
   "keywords": [
     "xpack",
