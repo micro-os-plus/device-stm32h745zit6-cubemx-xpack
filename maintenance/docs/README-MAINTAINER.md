@@ -56,7 +56,7 @@ In the `micro-os-plus/device-stm32h745zit6-cubemx-xpack` Git repo:
 - switch to the `xpack-development` branch
 - if needed, merge the `xpack` branch
 
-No need to add a tag here, it'll be added when the release is created.
+There is no need to add a tag here; it will be added when the release is created.
 
 ### Increase the version
 
@@ -97,12 +97,12 @@ related to the new version:
 
 - select the `xpack-development` branch
 - commit all changes
-- `npm pack` and check the content of the archive, which should list
-  only `package.json`, `README.md`, `LICENSE`, `CHANGELOG.md`,
-  `CMakeLists.txt`, and the `stm32cubemx/` and `svd/` folders;
-  if other files are listed, fix the `.npmignore` template of
-  `npm-packages-helper`, since the file is generated (see
-  _Generated files_ above)
+- `npm pack --dry-run` and check the content of the package, which
+  should list only `package.json`, `README.md`, `LICENSE`,
+  `CHANGELOG.md`, `CMakeLists.txt`, and the `stm32cubemx/` and `svd/`
+  folders; if other files are listed, fix the `.npmignore` template of
+  `npm-packages-helper`, since the file is generated (see _Generated
+  files_ above)
 - `npm version 2.0.0`
 - the `postversion` npm script should push to origin and update tags
 
