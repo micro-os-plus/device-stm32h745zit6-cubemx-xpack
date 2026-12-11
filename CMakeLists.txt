@@ -157,6 +157,13 @@ stm32cubemx_read_core_lists (CM7)
 set (MX_CM7_CMSIS_Include_Dirs ${MX_CM7_Include_Dirs})
 list (FILTER MX_CM7_CMSIS_Include_Dirs INCLUDE REGEX "/CMSIS/")
 
+# Collect the device definitions (`STM32*xx`, `CORE_*`) in
+# `MX_CM7_CMSIS_Defines_Syms`; the HAL definitions (`USE_HAL_DRIVER`,
+# `USE_PWR_DIRECT_SMPS_SUPPLY`, `DEBUG`) are not included, so that the CMSIS
+# library does not pull in the HAL headers.
+set (MX_CM7_CMSIS_Defines_Syms ${MX_CM7_Defines_Syms})
+list (FILTER MX_CM7_CMSIS_Defines_Syms INCLUDE REGEX "^(STM32|CORE_)")
+
 # Collect the CubeMX-generated `sysmem.c`, `syscalls.c` and `startup_*.s` files
 # in `MX_CM7_Startup_Src`. `stm32*_it.c` is excluded from all the libraries; the
 # application must define the handlers, as described in
@@ -183,13 +190,13 @@ add_library (stm32cubemx-cm7-cmsis-interface INTERFACE EXCLUDE_FROM_ALL)
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-cmsis-interface INTERFACE ${MX_CM7_Include_Dirs}
+  stm32cubemx-cm7-cmsis-interface INTERFACE ${MX_CM7_CMSIS_Include_Dirs}
 )
 
 target_sources (stm32cubemx-cm7-cmsis-interface INTERFACE)
 
 target_compile_definitions (
-  stm32cubemx-cm7-cmsis-interface INTERFACE ${MX_CM7_Defines_Syms}
+  stm32cubemx-cm7-cmsis-interface INTERFACE ${MX_CM7_CMSIS_Defines_Syms}
 )
 
 target_link_libraries (stm32cubemx-cm7-cmsis-interface INTERFACE)
@@ -512,6 +519,13 @@ list (APPEND MX_CM4_Defines_Syms USER_VECT_TAB_ADDRESS)
 set (MX_CM4_CMSIS_Include_Dirs ${MX_CM4_Include_Dirs})
 list (FILTER MX_CM4_CMSIS_Include_Dirs INCLUDE REGEX "/CMSIS/")
 
+# Collect the device definitions (`STM32*xx`, `CORE_*`) in
+# `MX_CM4_CMSIS_Defines_Syms`; the HAL definitions (`USE_HAL_DRIVER`,
+# `USE_PWR_DIRECT_SMPS_SUPPLY`, `DEBUG`) are not included, so that the CMSIS
+# library does not pull in the HAL headers.
+set (MX_CM4_CMSIS_Defines_Syms ${MX_CM4_Defines_Syms})
+list (FILTER MX_CM4_CMSIS_Defines_Syms INCLUDE REGEX "^(STM32|CORE_)")
+
 # Collect the CubeMX-generated `sysmem.c`, `syscalls.c` and `startup_*.s` files
 # in `MX_CM4_Startup_Src`. `stm32*_it.c` is excluded from all the libraries; the
 # application must define the handlers, as described in
@@ -538,13 +552,13 @@ add_library (stm32cubemx-cm4-cmsis-interface INTERFACE EXCLUDE_FROM_ALL)
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-cmsis-interface INTERFACE ${MX_CM4_Include_Dirs}
+  stm32cubemx-cm4-cmsis-interface INTERFACE ${MX_CM4_CMSIS_Include_Dirs}
 )
 
 target_sources (stm32cubemx-cm4-cmsis-interface INTERFACE)
 
 target_compile_definitions (
-  stm32cubemx-cm4-cmsis-interface INTERFACE ${MX_CM4_Defines_Syms}
+  stm32cubemx-cm4-cmsis-interface INTERFACE ${MX_CM4_CMSIS_Defines_Syms}
 )
 
 target_link_libraries (stm32cubemx-cm4-cmsis-interface INTERFACE)
