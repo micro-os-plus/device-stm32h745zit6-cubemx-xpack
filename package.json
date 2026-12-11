@@ -62,7 +62,10 @@
     },
     "actions": {
       "xpm-install": "xpm install",
-      "xpm-link": "xpm link"
+      "xpm-link": "xpm link",
+      "clang-format": "node maintenance/scripts/clang-format.mjs --skip",
+      "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --skip"
     }
   },
   "engines": {
