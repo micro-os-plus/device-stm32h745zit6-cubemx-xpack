@@ -6,8 +6,30 @@ Please check
 [GitHub](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-16
+
+- b4940e3 prepare the next release
+- b5dc7f7 regenerate top commons
+- bb63740 cmake template: put message() on its own line
+- 7cf6aea regenerate top commons
+- 5bd681c .claude: note that reviews make no sense
+
+## 2026-12-11
+
+- c29fb6f README-MAINTAINER.md: use npm pack --dry-run
+- 13fef39 package.json: add the formatter actions
+- 54f6d22 CMakeLists.txt: keep the HAL macros out of cmsis
+
+## 2026-12-09
+
+- 8c8c1bd add the rules to not review the generated code
+- 589dfbb re-generate top commons
+
 ## 2026-12-08
 
+- 3fb58ec package.json: update the scripts and actions
+- 6d4b4c7 2.0.0
+- 26a6b99 prepare v2.0.0
 - 9d2cb78 package.json: remove git-pull-helper
 - 2916363 fix the documentation errors
 - f4773cc disable the dual-core boot synchronisation
