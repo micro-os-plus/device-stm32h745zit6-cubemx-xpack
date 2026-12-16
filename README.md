@@ -193,9 +193,9 @@ dependency.
 
 The STM32H745 is a dual-core device, with a separate CubeMX project for each
 core; the libraries of each core have the core name (`cm7` or `cm4`) after the
-`stm32cubemx-` prefix. The examples below are for the Cortex-M7 core; for the
+`device-stm32h745zit6-cubemx-` prefix. The examples below are for the Cortex-M7 core; for the
 Cortex-M4 core, use `cm4` instead of `cm7`, for example
-`micro-os-plus::stm32cubemx-cm4-application`.
+`micro-os-plus::device-stm32h745zit6-cubemx-cm4-application`.
 
 The lists of folders, definitions, and sources are read from the
 `stm32cubemx/<core>/mx-generated.cmake` files, and are available in the
@@ -207,7 +207,7 @@ For granular access, the original ST code is split into multiple libraries.
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 ```
 
@@ -215,7 +215,7 @@ target_link_libraries(your-target PRIVATE
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-application
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-application
 )
 ```
 
@@ -223,7 +223,7 @@ or
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-application-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-application-objects-library
 )
 ```
 
@@ -231,7 +231,7 @@ target_link_libraries(your-target PRIVATE
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-drivers
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers
 )
 ```
 
@@ -239,7 +239,7 @@ or
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-drivers-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers-objects-library
 )
 ```
 
@@ -247,7 +247,7 @@ target_link_libraries(your-target PRIVATE
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-startup
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup
 )
 ```
 
@@ -255,7 +255,7 @@ or
 
 ```cmake
 target_link_libraries(your-target PRIVATE
-  micro-os-plus::stm32cubemx-cm7-startup-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup-objects-library
 )
 ```
 

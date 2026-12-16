@@ -58,7 +58,7 @@ and no `xcdl-package.jsonc`.
   with the package linked (`xpm link` in this folder, then
   `xpm run link-dependencies` in the tests).
 - **Public contract**: the interface used by the applications is made of
-  the CMake target names (`micro-os-plus::stm32cubemx-cm7-cmsis`,
+  the CMake target names (`micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis`,
   `-cm7-startup`, `-cm7-drivers`, and `-cm7-application`, and the same
   with `-cm4-` for the CM4 core, each also with an `-objects-library`
   variant, except `-cmsis`), the `cubemx_main()` function, and the list

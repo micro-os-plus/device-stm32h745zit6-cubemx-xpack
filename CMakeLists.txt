@@ -18,27 +18,27 @@
 # This creates libraries that can be linked to a target with:
 #
 # ~~~
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-application)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-drivers)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-startup)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-cmsis)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-application)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis)
 #
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-application-objects-library)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-drivers-objects-library)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm7-startup-objects-library)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-application-objects-library)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers-objects-library)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup-objects-library)
 #
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-application)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-drivers)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-startup)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-cmsis)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-application)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-drivers)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-startup)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis)
 #
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-application-objects-library)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-drivers-objects-library)
-# target_link_libraries(your-target PUBLIC micro-os-plus::stm32cubemx-cm4-startup-objects-library)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-application-objects-library)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-drivers-objects-library)
+# target_link_libraries(your-target PUBLIC micro-os-plus::device-stm32h745zit6-cubemx-cm4-startup-objects-library)
 # ~~~
 #
 # The STM32H745 is a dual-core device; the libraries of each core have the
-# core name (`cm7` or `cm4`) after the `stm32cubemx-` prefix.
+# core name (`cm7` or `cm4`) after the `device-stm32h745zit6-cubemx-` prefix.
 
 # -----------------------------------------------------------------------------
 
@@ -182,145 +182,178 @@ list (FILTER MX_CM7_Application_Src EXCLUDE REGEX "/startup_[^/]*\\.s$")
 list (FILTER MX_CM7_Application_Src EXCLUDE REGEX "/stm32[^/]*_it\\.c$")
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm7-cmsis interface library.
+# Define the device-stm32h745zit6-cubemx-cm7-cmsis interface library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm7-cmsis-interface INTERFACE EXCLUDE_FROM_ALL)
-
-# -----------------------------------------------------------------------------
-
-target_include_directories (
-  stm32cubemx-cm7-cmsis-interface INTERFACE ${MX_CM7_CMSIS_Include_Dirs}
-)
-
-target_sources (stm32cubemx-cm7-cmsis-interface INTERFACE)
-
-target_compile_definitions (
-  stm32cubemx-cm7-cmsis-interface INTERFACE ${MX_CM7_CMSIS_Defines_Syms}
-)
-
-target_link_libraries (stm32cubemx-cm7-cmsis-interface INTERFACE)
-
-if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-cmsis-interface)
-endif ()
-
-# -----------------------------------------------------------------------------
-
-# Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-cmsis ALIAS stm32cubemx-cm7-cmsis-interface
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface INTERFACE
+  EXCLUDE_FROM_ALL
 )
-message (
-  VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-cmsis -> stm32cubemx-cm7-cmsis-interface"
-)
-
-# -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm7-application interface library.
-
-# Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm7-application-interface INTERFACE EXCLUDE_FROM_ALL)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-application-interface INTERFACE ${MX_CM7_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface
+  INTERFACE ${MX_CM7_CMSIS_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm7-application-interface INTERFACE ${MX_CM7_Application_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface INTERFACE
 )
 
 target_compile_definitions (
-  stm32cubemx-cm7-application-interface INTERFACE ${MX_CM7_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface
+  INTERFACE ${MX_CM7_CMSIS_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm7-application-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface INTERFACE
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-application-interface)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-application ALIAS
-  stm32cubemx-cm7-application-interface
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-application -> stm32cubemx-cm7-application-interface"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-cmsis-interface"
 )
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm7-application objects library.
+# Define the device-stm32h745zit6-cubemx-cm7-application interface library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
 add_library (
-  stm32cubemx-cm7-application-objects-library OBJECT EXCLUDE_FROM_ALL
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface INTERFACE
+  EXCLUDE_FROM_ALL
 )
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-application-objects-library PUBLIC ${MX_CM7_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface
+  INTERFACE ${MX_CM7_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm7-application-objects-library PRIVATE ${MX_CM7_Application_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface
+  INTERFACE ${MX_CM7_Application_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm7-application-objects-library PUBLIC ${MX_CM7_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface
+  INTERFACE ${MX_CM7_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm7-application-objects-library
-  PRIVATE micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-application-objects-library)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-application-objects-library ALIAS
-  stm32cubemx-cm7-application-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-application ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-application-objects-library -> stm32cubemx-cm7-application-objects-library"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-application -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-interface"
+)
+
+# -----------------------------------------------------------------------------
+# Define the device-stm32h745zit6-cubemx-cm7-application objects library.
+
+# Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+  OBJECT EXCLUDE_FROM_ALL
+)
+
+# -----------------------------------------------------------------------------
+
+target_include_directories (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+  PUBLIC ${MX_CM7_Include_Dirs}
+)
+
+target_sources (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+  PRIVATE ${MX_CM7_Application_Src}
+)
+
+target_compile_definitions (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+  PUBLIC ${MX_CM7_Defines_Syms}
+)
+
+target_link_libraries (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+  PRIVATE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+
+# Aliases.
+add_library (
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-application-objects-library
+  ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library
+)
+message (
+  VERBOSE
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-application-objects-library -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-application-objects-library"
 )
 
 # -----------------------------------------------------------------------------
 # Define the stm32cubemx drivers interface library.
 
-add_library (stm32cubemx-cm7-drivers-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-drivers-interface INTERFACE ${MX_CM7_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
+  INTERFACE ${MX_CM7_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm7-drivers-interface INTERFACE ${MX_CM7_Drivers_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
+  INTERFACE ${MX_CM7_Drivers_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm7-drivers-interface INTERFACE ${MX_CM7_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
+  INTERFACE ${MX_CM7_Defines_Syms}
 )
 
 target_compile_options (
-  stm32cubemx-cm7-drivers-interface
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
   INTERFACE # Silence the warnings in the code generated by CubeMX.
             $<$<COMPILE_LANGUAGE:C>:-Wno-bad-function-cast>
             $<$<COMPILE_LANGUAGE:C>:-Wno-nested-externs>
@@ -335,50 +368,60 @@ target_compile_options (
             -Wno-undef
 )
 
-target_link_options (stm32cubemx-cm7-drivers-interface INTERFACE)
+target_link_options (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface INTERFACE
+)
 
 target_link_libraries (
-  stm32cubemx-cm7-drivers-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-drivers-interface)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-drivers ALIAS
-  stm32cubemx-cm7-drivers-interface
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-drivers -> stm32cubemx-cm7-drivers-interface"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-interface"
 )
 
 # -----------------------------------------------------------------------------
 # Define the stm32cubemx drivers objects library.
 
-add_library (stm32cubemx-cm7-drivers-objects-library OBJECT EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library OBJECT
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-drivers-objects-library PUBLIC ${MX_CM7_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
+  PUBLIC ${MX_CM7_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm7-drivers-objects-library PRIVATE ${MX_CM7_Drivers_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
+  PRIVATE ${MX_CM7_Drivers_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm7-drivers-objects-library PUBLIC ${MX_CM7_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
+  PUBLIC ${MX_CM7_Defines_Syms}
 )
 
 target_compile_options (
-  stm32cubemx-cm7-drivers-objects-library
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
   PRIVATE # Silence the warnings in the code generated by CubeMX.
           $<$<COMPILE_LANGUAGE:C>:-Wno-bad-function-cast>
           $<$<COMPILE_LANGUAGE:C>:-Wno-nested-externs>
@@ -393,109 +436,129 @@ target_compile_options (
           -Wno-undef
 )
 
-target_link_options (stm32cubemx-cm7-drivers-objects-library PRIVATE)
+target_link_options (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library PRIVATE
+)
 
 target_link_libraries (
-  stm32cubemx-cm7-drivers-objects-library
-  PRIVATE micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
+  PRIVATE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-drivers-objects-library)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-drivers-objects-library ALIAS
-  stm32cubemx-cm7-drivers-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers-objects-library ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-drivers-objects-library -> stm32cubemx-cm7-drivers-objects-library"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-drivers-objects-library -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-drivers-objects-library"
 )
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm7-startup interface library.
+# Define the device-stm32h745zit6-cubemx-cm7-startup interface library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm7-startup-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-startup-interface INTERFACE ${MX_CM7_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface
+  INTERFACE ${MX_CM7_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm7-startup-interface INTERFACE ${MX_CM7_Startup_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface
+  INTERFACE ${MX_CM7_Startup_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm7-startup-interface INTERFACE ${MX_CM7_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface
+  INTERFACE ${MX_CM7_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm7-startup-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-startup-interface)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-startup ALIAS
-  stm32cubemx-cm7-startup-interface
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-startup -> stm32cubemx-cm7-startup-interface"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-interface"
 )
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm7-startup objects library.
+# Define the device-stm32h745zit6-cubemx-cm7-startup objects library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm7-startup-objects-library OBJECT EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library OBJECT
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm7-startup-objects-library PUBLIC ${MX_CM7_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library
+  PUBLIC ${MX_CM7_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm7-startup-objects-library PRIVATE ${MX_CM7_Startup_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library
+  PRIVATE ${MX_CM7_Startup_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm7-startup-objects-library PUBLIC ${MX_CM7_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library
+  PUBLIC ${MX_CM7_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm7-startup-objects-library
-  PRIVATE micro-os-plus::stm32cubemx-cm7-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library
+  PRIVATE micro-os-plus::device-stm32h745zit6-cubemx-cm7-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm7-startup-objects-library)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm7-startup-objects-library ALIAS
-  stm32cubemx-cm7-startup-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup-objects-library ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm7-startup-objects-library -> stm32cubemx-cm7-startup-objects-library"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm7-startup-objects-library -> micro-os-plus-device-stm32h745zit6-cubemx-cm7-startup-objects-library"
 )
 
 # -----------------------------------------------------------------------------
@@ -544,145 +607,178 @@ list (FILTER MX_CM4_Application_Src EXCLUDE REGEX "/startup_[^/]*\\.s$")
 list (FILTER MX_CM4_Application_Src EXCLUDE REGEX "/stm32[^/]*_it\\.c$")
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm4-cmsis interface library.
+# Define the device-stm32h745zit6-cubemx-cm4-cmsis interface library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm4-cmsis-interface INTERFACE EXCLUDE_FROM_ALL)
-
-# -----------------------------------------------------------------------------
-
-target_include_directories (
-  stm32cubemx-cm4-cmsis-interface INTERFACE ${MX_CM4_CMSIS_Include_Dirs}
-)
-
-target_sources (stm32cubemx-cm4-cmsis-interface INTERFACE)
-
-target_compile_definitions (
-  stm32cubemx-cm4-cmsis-interface INTERFACE ${MX_CM4_CMSIS_Defines_Syms}
-)
-
-target_link_libraries (stm32cubemx-cm4-cmsis-interface INTERFACE)
-
-if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-cmsis-interface)
-endif ()
-
-# -----------------------------------------------------------------------------
-
-# Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-cmsis ALIAS stm32cubemx-cm4-cmsis-interface
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface INTERFACE
+  EXCLUDE_FROM_ALL
 )
-message (
-  VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-cmsis -> stm32cubemx-cm4-cmsis-interface"
-)
-
-# -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm4-application interface library.
-
-# Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm4-application-interface INTERFACE EXCLUDE_FROM_ALL)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-application-interface INTERFACE ${MX_CM4_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface
+  INTERFACE ${MX_CM4_CMSIS_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm4-application-interface INTERFACE ${MX_CM4_Application_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface INTERFACE
 )
 
 target_compile_definitions (
-  stm32cubemx-cm4-application-interface INTERFACE ${MX_CM4_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface
+  INTERFACE ${MX_CM4_CMSIS_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm4-application-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm4-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface INTERFACE
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-application-interface)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-application ALIAS
-  stm32cubemx-cm4-application-interface
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-application -> stm32cubemx-cm4-application-interface"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-cmsis-interface"
 )
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm4-application objects library.
+# Define the device-stm32h745zit6-cubemx-cm4-application interface library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
 add_library (
-  stm32cubemx-cm4-application-objects-library OBJECT EXCLUDE_FROM_ALL
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface INTERFACE
+  EXCLUDE_FROM_ALL
 )
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-application-objects-library PUBLIC ${MX_CM4_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface
+  INTERFACE ${MX_CM4_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm4-application-objects-library PRIVATE ${MX_CM4_Application_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface
+  INTERFACE ${MX_CM4_Application_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm4-application-objects-library PUBLIC ${MX_CM4_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface
+  INTERFACE ${MX_CM4_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm4-application-objects-library
-  PRIVATE micro-os-plus::stm32cubemx-cm4-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-application-objects-library)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-application-objects-library ALIAS
-  stm32cubemx-cm4-application-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-application ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-application-objects-library -> stm32cubemx-cm4-application-objects-library"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-application -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-interface"
+)
+
+# -----------------------------------------------------------------------------
+# Define the device-stm32h745zit6-cubemx-cm4-application objects library.
+
+# Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+  OBJECT EXCLUDE_FROM_ALL
+)
+
+# -----------------------------------------------------------------------------
+
+target_include_directories (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+  PUBLIC ${MX_CM4_Include_Dirs}
+)
+
+target_sources (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+  PRIVATE ${MX_CM4_Application_Src}
+)
+
+target_compile_definitions (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+  PUBLIC ${MX_CM4_Defines_Syms}
+)
+
+target_link_libraries (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+  PRIVATE micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis
+)
+
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+  )
+endif ()
+
+# -----------------------------------------------------------------------------
+
+# Aliases.
+add_library (
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-application-objects-library
+  ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library
+)
+message (
+  VERBOSE
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-application-objects-library -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-application-objects-library"
 )
 
 # -----------------------------------------------------------------------------
 # Define the stm32cubemx drivers interface library.
 
-add_library (stm32cubemx-cm4-drivers-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-drivers-interface INTERFACE ${MX_CM4_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
+  INTERFACE ${MX_CM4_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm4-drivers-interface INTERFACE ${MX_CM4_Drivers_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
+  INTERFACE ${MX_CM4_Drivers_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm4-drivers-interface INTERFACE ${MX_CM4_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
+  INTERFACE ${MX_CM4_Defines_Syms}
 )
 
 target_compile_options (
-  stm32cubemx-cm4-drivers-interface
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
   INTERFACE # Silence the warnings in the code generated by CubeMX.
             $<$<COMPILE_LANGUAGE:C>:-Wno-bad-function-cast>
             $<$<COMPILE_LANGUAGE:C>:-Wno-nested-externs>
@@ -697,50 +793,60 @@ target_compile_options (
             -Wno-undef
 )
 
-target_link_options (stm32cubemx-cm4-drivers-interface INTERFACE)
+target_link_options (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface INTERFACE
+)
 
 target_link_libraries (
-  stm32cubemx-cm4-drivers-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm4-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-drivers-interface)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-drivers ALIAS
-  stm32cubemx-cm4-drivers-interface
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-drivers ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-drivers -> stm32cubemx-cm4-drivers-interface"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-drivers -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-interface"
 )
 
 # -----------------------------------------------------------------------------
 # Define the stm32cubemx drivers objects library.
 
-add_library (stm32cubemx-cm4-drivers-objects-library OBJECT EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library OBJECT
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-drivers-objects-library PUBLIC ${MX_CM4_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
+  PUBLIC ${MX_CM4_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm4-drivers-objects-library PRIVATE ${MX_CM4_Drivers_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
+  PRIVATE ${MX_CM4_Drivers_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm4-drivers-objects-library PUBLIC ${MX_CM4_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
+  PUBLIC ${MX_CM4_Defines_Syms}
 )
 
 target_compile_options (
-  stm32cubemx-cm4-drivers-objects-library
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
   PRIVATE # Silence the warnings in the code generated by CubeMX.
           $<$<COMPILE_LANGUAGE:C>:-Wno-bad-function-cast>
           $<$<COMPILE_LANGUAGE:C>:-Wno-nested-externs>
@@ -755,109 +861,129 @@ target_compile_options (
           -Wno-undef
 )
 
-target_link_options (stm32cubemx-cm4-drivers-objects-library PRIVATE)
+target_link_options (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library PRIVATE
+)
 
 target_link_libraries (
-  stm32cubemx-cm4-drivers-objects-library
-  PRIVATE micro-os-plus::stm32cubemx-cm4-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
+  PRIVATE micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-drivers-objects-library)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-drivers-objects-library ALIAS
-  stm32cubemx-cm4-drivers-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-drivers-objects-library ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-drivers-objects-library -> stm32cubemx-cm4-drivers-objects-library"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-drivers-objects-library -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-drivers-objects-library"
 )
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm4-startup interface library.
+# Define the device-stm32h745zit6-cubemx-cm4-startup interface library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm4-startup-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-startup-interface INTERFACE ${MX_CM4_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface
+  INTERFACE ${MX_CM4_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm4-startup-interface INTERFACE ${MX_CM4_Startup_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface
+  INTERFACE ${MX_CM4_Startup_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm4-startup-interface INTERFACE ${MX_CM4_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface
+  INTERFACE ${MX_CM4_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm4-startup-interface
-  INTERFACE micro-os-plus::stm32cubemx-cm4-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface
+  INTERFACE micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-startup-interface)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-startup ALIAS
-  stm32cubemx-cm4-startup-interface
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-startup ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-startup -> stm32cubemx-cm4-startup-interface"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-startup -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-interface"
 )
 
 # -----------------------------------------------------------------------------
-# Define the stm32cubemx-cm4-startup objects library.
+# Define the device-stm32h745zit6-cubemx-cm4-startup objects library.
 
 # Note: It cannot be a static library, since it makes extensive use of `weak` symbols.
-add_library (stm32cubemx-cm4-startup-objects-library OBJECT EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library OBJECT
+  EXCLUDE_FROM_ALL
+)
 
 # -----------------------------------------------------------------------------
 
 target_include_directories (
-  stm32cubemx-cm4-startup-objects-library PUBLIC ${MX_CM4_Include_Dirs}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library
+  PUBLIC ${MX_CM4_Include_Dirs}
 )
 
 target_sources (
-  stm32cubemx-cm4-startup-objects-library PRIVATE ${MX_CM4_Startup_Src}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library
+  PRIVATE ${MX_CM4_Startup_Src}
 )
 
 target_compile_definitions (
-  stm32cubemx-cm4-startup-objects-library PUBLIC ${MX_CM4_Defines_Syms}
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library
+  PUBLIC ${MX_CM4_Defines_Syms}
 )
 
 target_link_libraries (
-  stm32cubemx-cm4-startup-objects-library
-  PRIVATE micro-os-plus::stm32cubemx-cm4-cmsis
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library
+  PRIVATE micro-os-plus::device-stm32h745zit6-cubemx-cm4-cmsis
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (stm32cubemx-cm4-startup-objects-library)
+  xpack_display_target_lists (
+    micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library
+  )
 endif ()
 
 # -----------------------------------------------------------------------------
 
 # Aliases.
 add_library (
-  micro-os-plus::stm32cubemx-cm4-startup-objects-library ALIAS
-  stm32cubemx-cm4-startup-objects-library
+  micro-os-plus::device-stm32h745zit6-cubemx-cm4-startup-objects-library ALIAS
+  micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library
 )
 message (
   VERBOSE
-  "> micro-os-plus::stm32cubemx-cm4-startup-objects-library -> stm32cubemx-cm4-startup-objects-library"
+  "> micro-os-plus::device-stm32h745zit6-cubemx-cm4-startup-objects-library -> micro-os-plus-device-stm32h745zit6-cubemx-cm4-startup-objects-library"
 )
 
 # -----------------------------------------------------------------------------
