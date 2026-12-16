@@ -23,11 +23,11 @@
   },
   "$dependenciesUrls": {
     "del-cli": "https://www.npmjs.com/package/del-cli",
-    "json": "https://www.npmjs.com/package/json",
-    "liquidjs": "https://www.npmjs.com/package/liquidjs",
     "glob": "https://www.npmjs.com/package/glob",
+    "json": "https://www.npmjs.com/package/json",
     "json5": "https://www.npmjs.com/package/json5",
-    "jsonc-parser": "https://www.npmjs.com/package/jsonc-parser"
+    "jsonc-parser": "https://www.npmjs.com/package/jsonc-parser",
+    "liquidjs": "https://www.npmjs.com/package/liquidjs"
   },
   "dependencies": {},
   "devDependencies": {
@@ -40,7 +40,7 @@
     "prettier": "^3.9.10"
   },
   "scripts": {
-    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --micro-os-plus",
+    "generate-top-commons": "node node_modules/@xpack/npm-packages-helper/maintenance/scripts/generate-top-commons.mjs --clean --micro-os-plus",
     "npm-install": "npm install",
     "npm-link-helper": "npm link @xpack/npm-packages-helper",
     "npm-outdated": "npm outdated",
@@ -48,10 +48,8 @@
     "npm-pack": "npm pack --dry-run",
     "npm-link": "npm link",
     "git-log": "git log --pretty='%cd * %h %s' --date=short",
-    "clang-format": "node maintenance/scripts/clang-format.mjs --skip",
-    "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
-    "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --skip",
     "update-changelog": "node maintenance/scripts/update-changelog.mjs CHANGELOG.md",
+    "reorder-package-json": "node maintenance/scripts/reorder-package-json.mjs",
     "deep-clean": "del-cli node_modules package-lock.json *.tgz",
     "postversion": "git push origin --all && git push origin --tags"
   },
@@ -63,9 +61,10 @@
     "actions": {
       "xpm-install": "xpm install",
       "xpm-link": "xpm link",
-      "clang-format": "node maintenance/scripts/clang-format.mjs --skip",
+      "xcdl-export": "node maintenance/scripts/xcdl-export.mjs --skip",
       "cmake-format": "node maintenance/scripts/cmake-format.mjs --ignore \"**/stm32cubemx/**\"",
-      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs --skip"
+      "clang-format": "node maintenance/scripts/clang-format.mjs --skip",
+      "jsonc-format": "node maintenance/scripts/jsonc-format.mjs"
     }
   },
   "engines": {

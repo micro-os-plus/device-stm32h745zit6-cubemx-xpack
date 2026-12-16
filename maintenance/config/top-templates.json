@@ -6,7 +6,7 @@
     "**/stm32cubemx/**"
   ],
   "clangFormatPatterns": [],
-  "jsoncFormatPatterns": [],
+  "xcdlExportPatterns": [],
   "githubActionsNodeVersions": [
     "24"
   ],
