@@ -6,8 +6,16 @@ Please check
 [GitHub](https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-17
+
+- 5d9669b regenerate top commons
+- 310f446 prefix the libraries with the device name
+- cdbdd9c regenerate top commons
+
 ## 2026-12-16
 
+- 2df3291 CHANGELOG: update
+- 41256dd regenerate top commons
 - b4940e3 prepare the next release
 - b5dc7f7 regenerate top commons
 - bb63740 cmake template: put message() on its own line
